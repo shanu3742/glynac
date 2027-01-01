@@ -1,0 +1,10 @@
+- Chose simple PostgreSQL/SQLAlchemy models for firms, opaque clients, entries, and audit events.
+- Chose per-row ingestion so validation or duplicate failures do not reject a whole batch.
+- Chose integer cents and UTC timestamps to avoid float money and timezone ambiguity.
+- Tenant isolation is enforced by the X-Firm-ID dependency and every tenant query.
+- Corrections append reversal and correcting entries; existing ledger rows are never mutated.
+- Opaque external IDs create per-firm uniqueness and duplicate detection.
+- Skipped authentication and migrations to preserve the one-hour time box.
+- Docker PostgreSQL startup may require Docker Desktop to be running.
+- At 100x load, add indexes, a connection pool, bulk operations, and idempotency locking.
+- Current monthly and balance queries load matching rows; large firms need indexed aggregates.
